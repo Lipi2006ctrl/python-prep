@@ -1,0 +1,18 @@
+strs = ["eat", "tea", "tan", "ate", "nat", "bat"]
+result = []
+visited = []
+
+for i in range(len(strs)):
+    if i in visited:
+        continue
+
+    group = []
+
+    for j in range(len(strs)):
+        if sorted(strs[i]) == sorted(strs[j]):
+            group.append(strs[j])
+            visited.append(j)
+
+    result.append(group)
+
+print(result)
