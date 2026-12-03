@@ -1,0 +1,14 @@
+s = "abcabcbb"
+left = 0
+window = ""
+maximum = 0
+for right in range(len(s)):
+    while s[right] in window:
+        window = window[1:]
+        left += 1
+
+    window += s[right]
+
+    maximum = max(maximum, len(window))
+
+print(maximum)
