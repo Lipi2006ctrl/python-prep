@@ -1,0 +1,20 @@
+def longestConsecutive(nums):
+    present = {}
+
+    for i in nums:
+        present[i] = True
+
+    max_len = 0
+
+    for num in nums:
+        if num - 1 not in present:
+            current = num
+            count = 1
+
+            while current + 1 in present:
+                current += 1
+                count += 1
+
+            max_len = max(max_len, count)
+
+    return max_len
