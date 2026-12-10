@@ -1,0 +1,14 @@
+class Solution(object):
+    def arrayChange(self, nums, operations):
+        # 1. Build the complete value-to-index map first
+        d = {num: i for i, num in enumerate(nums)}
+        
+        # 2. Loop through every operation
+        for old, new in operations:
+            index = d[old]
+            nums[index] = new
+            del d[old]
+            d[new] = index
+            
+        # 3. Return the updated array
+        return nums
