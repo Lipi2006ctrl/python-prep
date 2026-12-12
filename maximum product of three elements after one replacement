@@ -1,0 +1,23 @@
+class Solution(object):
+    def maxProduct(self, nums):
+
+        M = 100000
+
+        # Find two elements with largest absolute values
+        arr = sorted(nums, key=abs)
+
+        replace_product = M * abs(arr[-1]) * abs(arr[-2])
+
+        # If n >= 4, we can replace an element outside
+        # the three elements used for the original product
+        if len(nums) >= 4:
+            nums.sort()
+
+            original_product = max(
+                nums[-1] * nums[-2] * nums[-3],
+                nums[0] * nums[1] * nums[-1]
+            )
+
+            return max(replace_product, original_product)
+
+        return replace_product
