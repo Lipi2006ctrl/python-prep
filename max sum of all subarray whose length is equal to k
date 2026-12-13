@@ -1,0 +1,16 @@
+def maximum(nums,k):
+  maxsum=0
+  sum=0
+  for i in range(k):
+    sum+=nums[i]
+  i=0
+  j=k-1
+  maxsum=sum
+  while j<len(nums)-1:
+    sum-=nums[i]
+    i+=1
+    sum+=nums[j]
+    j+=1
+    maxsum=max(maxsum,sum)
+  return maxsum
+print(maximum([-1,2,3,3,4,5,-1],4))   
