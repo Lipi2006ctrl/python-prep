@@ -1,0 +1,10 @@
+class Solution(object):
+    def isPrefixString(self, s, words):
+        res=""
+        for i in words:
+            res+=i
+            if res==s:
+                return True
+        else:
+            return False
+        
