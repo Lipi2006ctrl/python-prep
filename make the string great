@@ -1,0 +1,11 @@
+class Solution(object):
+    def makeGood(self, s):
+        ss = []
+
+        for i in range(len(s)):
+            if ss and abs(ord(s[i]) - ord(ss[-1])) == 32:
+                ss.pop()
+            else:
+                ss.append(s[i])
+
+        return "".join(ss)
