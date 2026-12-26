@@ -1,0 +1,10 @@
+class Solution(object):
+    def minLength(self, s):
+        ss = []
+        for i in range(len(s)):
+            if ss and (ss[-1] + s[i] == "AB" or ss[-1] + s[i] == "CD"):
+                ss.pop()
+            else:
+                ss.append(s[i])
+        return len(ss)
+                
